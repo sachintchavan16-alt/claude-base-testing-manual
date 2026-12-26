@@ -22,13 +22,3 @@ await re.invaliduser()
 await expect(page.locator('#username')).toHaveValue('@123#$$$')
 await page.waitForTimeout(5000)
 })
-
-test('password',async({page})=>{
-
-awai
-
-
-})
-
-
-
