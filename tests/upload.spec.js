@@ -1,13 +1,16 @@
-const {test,expect}=require('@playwright/test')
+const { test, expect } = require('@playwright/test')
+const path = require('path')
 
-test('upload test',async ({page})=>{
+test('upload and remove a file', async ({ page }) => {
+  await page.goto('http://localhost:8080/ShopPractice.html')
+  const upload = page.locator('#fileUpload')
+  const file = path.join(__dirname, '..', 'test-files', 'sample.pdf')
 
-await page.goto('http://localhost:8080/ShopPractice.html')
-await page.mouse.wheel(0,300)
-await page.locator('#fileUpload').setInputFiles(['C:/Users/DELL/OneDrive/Desktop/plan .png'])
+  // Upload the file
+  await upload.setInputFiles(file)
+  await expect(upload).toHaveValue(/sample\.pdf$/)
 
-await page.waitForTimeout(5000)
-await page.locator('#fileUpload').setInputFiles([])
-await page.waitForTimeout(5000)
-
+  // Remove the file
+  await upload.setInputFiles([])          // TODO 1
+  await expect(upload).toHaveValue('')    // TODO 2
 })

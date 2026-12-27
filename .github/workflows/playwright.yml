@@ -29,7 +29,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run tests
-        run: npx playwright test shadow.spec.js regestration.spec.js dynamic.spec.js --project chromium
+        run: npx playwright test shadow.spec.js regestration.spec.js dynamic.spec.js upload.spec.js --project chromium
 
       - name: Save the report
         uses: actions/upload-artifact@v4
